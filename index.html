@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Master Key System | 24-Week Interactive Mental Training</title>
+  <meta name="description" content="Step-by-step interactive 24-week mental training system based on Charles F. Haanel's The Master Key System (1912). Includes daily exercises, guided meditation timer, text-to-speech reader, journaling, and study quizzes.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       APPLICATION HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="app-container header-inner">
+      <!-- Brand Logo -->
+      <div class="brand-wrapper" id="btn-brand-home" title="Go to 24-Week Roadmap">
+        <div class="brand-crest">M</div>
+        <div>
+          <div class="brand-title">The Master Key</div>
+          <div class="brand-subtitle">24-Week Mental Discipline</div>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-btn active" data-view="roadmap" id="nav-tab-roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
+          <span>Roadmap</span>
+        </button>
+        <button class="nav-btn" data-view="reader" id="nav-tab-reader">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          <span>Lessons</span>
+        </button>
+        <button class="nav-btn" data-view="studio" id="nav-tab-studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Meditation Studio</span>
+        </button>
+        <button class="nav-btn" data-view="quiz" id="nav-tab-quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>Study & Quiz</span>
+        </button>
+        <button class="nav-btn" data-view="journal" id="nav-tab-journal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span>Journal</span>
+        </button>
+        <button class="nav-btn" data-view="glossary" id="nav-tab-glossary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+          <span>Wisdom & Affirmations</span>
+        </button>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="header-actions">
+        <!-- Daily Streak Counter -->
+        <div class="streak-badge" id="streak-badge" title="Consecutive Days of Mental Discipline">
+          <span style="font-size: 1.1rem;">🔥</span>
+          <span id="streak-count-text">1 Day Streak</span>
+        </div>
+
+        <!-- Quick Chime Bell Button -->
+        <button class="icon-btn" id="btn-quick-bell" title="Sound Tibetan Singing Bowl Chime" aria-label="Tibetan Bell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        </button>
+
+        <!-- Theme Quick Toggle -->
+        <button class="icon-btn" id="btn-theme-toggle" title="Switch Theme Palette" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        </button>
+
+        <!-- Settings Modal Button -->
+        <button class="icon-btn" id="btn-settings-open" title="Application Settings & Data Backup" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VIEW 1: 24-WEEK ROADMAP & DASHBOARD
+       ======================================================================== -->
+  <main class="main-view active" id="view-roadmap">
+    <div class="app-container">
+      
+      <!-- Dashboard Hero Card -->
+      <section class="dashboard-hero animate-fade-in">
+        <div>
+          <div class="hero-tag">Active Training Stage</div>
+          <h1 class="hero-title" id="hero-active-title">Week 1: The World Within</h1>
+          <p class="hero-description" id="hero-active-desc">
+            Discover the creative power of the mind and develop the foundation of bodily stillness. Mind is creative, and all external experiences originate in the World Within.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="hero-btn-continue">
+              <span>Continue Lesson</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="btn-secondary" id="hero-btn-studio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Practice Meditation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Metrics -->
+        <div class="hero-stats-panel">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-progress-pct">4%</div>
+            <div class="stat-label">24-Week Mastery</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-current-week-label">Week 1</div>
+            <div class="stat-label">Current Part</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-med-minutes">0m</div>
+            <div class="stat-label">Meditation Time</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-quiz-mastered">0 / 24</div>
+            <div class="stat-label">Parts Mastered</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 24-Week Curriculum Roadmap Grid -->
+      <section>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">The 24-Week Syllabus</h2>
+            <div class="section-subtitle">A progressive scientific discipline in mental and spiritual attainment</div>
+          </div>
+          <button class="unlock-toggle-btn" id="btn-toggle-unlock-mode">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span id="unlock-mode-label">Sequential Mode</span>
+          </button>
+        </div>
+
+        <div class="curriculum-grid" id="curriculum-cards-container">
+          <!-- Dynamically populated 24 weeks -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 2: LESSON READER (CHAPTERS 1 - 24)
+       ======================================================================== -->
+  <main class="main-view" id="view-reader">
+    <div class="app-container reader-container">
+      
+      <!-- Reader Controls Toolbar -->
+      <div class="reader-toolbar">
+        <select class="week-nav-select" id="reader-week-select" aria-label="Select Master Key Chapter">
+          <!-- 1 to 24 options populated in JS -->
+        </select>
+
+        <div class="reader-tools">
+          <button class="reader-tool-btn" id="btn-font-decrease" title="Decrease Text Size">A-</button>
+          <button class="reader-tool-btn" id="btn-font-increase" title="Increase Text Size">A+</button>
+          <button class="reader-tool-btn" id="btn-font-family-toggle" title="Toggle Serif / Sans">Font: Serif</button>
+          <button class="reader-tool-btn" id="btn-zen-mode" title="Distraction-Free Zen Mode">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            <span>Zen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Text-to-Speech Floating Player Dock -->
+      <div class="tts-dock" id="tts-dock">
+        <div class="tts-controls">
+          <button class="tts-play-btn" id="btn-tts-play" title="Listen to Lesson Audio" aria-label="Play Lesson Audio">
+            <svg id="tts-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <svg id="tts-icon-pause" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+          </button>
+          <div>
+            <div style="font-weight: 600; font-size: 0.85rem;" id="tts-status-label">Voice Audio Reader</div>
+            <div class="tts-info" id="tts-info-text">Listen hands-free with paragraph tracking</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <select class="tts-rate-select" id="tts-rate-select" title="Playback Speed">
+            <option value="0.85">0.85x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.2">1.2x</option>
+            <option value="1.4">1.4x</option>
+          </select>
+          <button class="reader-tool-btn" id="btn-tts-stop" title="Stop Audio">Stop</button>
+        </div>
+      </div>
+
+      <!-- Article Lesson Content -->
+      <article class="reader-article font-serif" id="reader-article-content">
+        <!-- Dynamically rendered chapter text -->
+      </article>
+
+      <!-- Reader Navigation Footer -->
+      <div class="reader-footer">
+        <button class="btn-secondary" id="btn-reader-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Previous Part</span>
+        </button>
+        <button class="btn-primary" id="btn-reader-complete-next">
+          <span>Mark Complete & Next Part</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 3: MEDITATION & MENTAL EXERCISE STUDIO
+       ======================================================================== -->
+  <main class="main-view" id="view-studio">
+    <div class="app-container">
+      <div class="studio-layout">
+        
+        <!-- Interactive Countdown Timer & Breath Circle -->
+        <div class="timer-card animate-fade-in">
+          
+          <div class="duration-pills">
+            <button class="duration-pill" data-min="5">5 Min</button>
+            <button class="duration-pill" data-min="10">10 Min</button>
+            <button class="duration-pill active" data-min="15">15 Min</button>
+            <button class="duration-pill" data-min="20">20 Min</button>
+            <button class="duration-pill" data-min="30">30 Min</button>
+          </div>
+
+          <div class="breath-circle-wrapper">
+            <div class="breath-circle-pulse"></div>
+            <div>
+              <div class="timer-clock" id="timer-display">15:00</div>
+              <div class="timer-phase-badge" id="timer-phase-text">Physical Stillness</div>
+            </div>
+          </div>
+
+          <!-- Real-Time Focus Prompt Cue -->
+          <div class="timer-cue-box" id="timer-cue-display">
+            Select an easy chair, sit erect. Inhibit all voluntary movement and remain physically motionless.
+          </div>
+
+          <!-- Controls -->
+          <div class="timer-controls-row">
+            <button class="btn-primary" id="btn-timer-toggle" style="padding: 0.85rem 2rem; font-size: 1.05rem;">
+              <span id="btn-timer-toggle-text">Begin Discipline</span>
+            </button>
+            <button class="btn-secondary" id="btn-timer-reset">Reset</button>
+          </div>
+
+          <!-- Ambient Soundscape Selector -->
+          <div class="ambient-bar">
+            <div class="ambient-select-group">
+              <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted);">Soundscape:</span>
+              <select class="form-select" id="ambient-sound-select" style="width: auto; padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+                <option value="off">Mute Ambient (Bell Only)</option>
+                <option value="alpha" selected>Alpha Waves (10Hz Focus)</option>
+                <option value="theta">Theta Waves (6Hz Deep Meditation)</option>
+                <option value="rain">Organic Soft Rain</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <input type="range" id="ambient-volume-slider" min="0" max="1" step="0.05" value="0.3" style="width: 75px; accent-color: var(--accent-gold);">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Weekly Exercise Guide Card -->
+        <div class="studio-guide-card">
+          <div class="exercise-tag" id="studio-week-tag">Week 1 Discipline</div>
+          <h2 class="section-title" id="studio-exercise-title">Bodily Stillness & Physical Mastery</h2>
+          <p class="hero-description" id="studio-exercise-instructions" style="margin-top: 0.5rem;">
+            Sit erect in an easy chair. Let your thoughts wander where they will, but remain perfectly still for fifteen minutes to a half hour.
+          </p>
+
+          <div style="margin-top: 2rem;">
+            <h4 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-gold); margin-bottom: 1rem;">Discipline Sequence</h4>
+            
+            <div class="guide-step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4>Posture & Alignment</h4>
+                <p>Spine straight, shoulders dropped, feet flat on the floor. Hands resting gently in your lap.</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4>Inhibition of Motion</h4>
+                <p>Do not scratch, shift, or twitch. Allow involuntary urges to dissolve without reaction.</p>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4>The Power of Stillness</h4>
+                <p>Physical quietude accumulates nervous and spiritual energy in the Solar Plexus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 4: STUDY QUESTIONS & FLASHCARD QUIZ
+       ======================================================================== -->
+  <main class="main-view" id="view-quiz">
+    <div class="app-container quiz-container">
+      
+      <div class="quiz-header">
+        <div class="hero-tag" id="quiz-week-tag">Week 1 Study Review</div>
+        <h2 class="section-title">Test Your Comprehension</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Charles F. Haanel's 10 self-testing questions for mastery of this principle.
+        </p>
+      </div>
+
+      <!-- Quiz Progress Bar -->
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+        <span id="quiz-question-counter">Question 1 of 10</span>
+        <span id="quiz-score-badge">Mastered: 0 / 10</span>
+      </div>
+
+      <!-- 3D Flip Flashcard -->
+      <div class="flashcard-wrapper" id="flashcard-card" title="Click to Flip Card and Reveal Answer">
+        <div class="flashcard-inner">
+          <!-- Card Front: Question -->
+          <div class="flashcard-face flashcard-front">
+            <div class="card-face-tag">Question</div>
+            <div class="card-face-body" id="quiz-question-text">
+              What is the world without in its relation to the world within?
+            </div>
+            <div class="card-face-footer">Click card to reveal Haanel's answer</div>
+          </div>
+
+          <!-- Card Back: Answer -->
+          <div class="flashcard-face flashcard-back">
+            <div class="card-face-tag" style="color: var(--status-success);">Charles F. Haanel's Answer</div>
+            <div class="card-face-body" id="quiz-answer-text">
+              The world without is a reflection of the world within.
+            </div>
+            <div class="card-face-footer">Click card to view question again</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Action Buttons -->
+      <div class="quiz-action-bar">
+        <button class="btn-secondary" id="btn-quiz-flip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+          <span>Flip Card</span>
+        </button>
+        <button class="btn-secondary" id="btn-quiz-review" style="color: #c94a29;">
+          <span>Needs Review (0)</span>
+        </button>
+        <button class="btn-primary" id="btn-quiz-mastered" style="background-color: var(--status-success);">
+          <span>Mastered (1)</span>
+        </button>
+      </div>
+
+      <!-- Complete Q&A List Accordion -->
+      <div style="margin-top: 3.5rem;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem;">
+          All 10 Questions for This Week
+        </h3>
+        <div id="quiz-full-list-container">
+          <!-- Populated in JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 5: PERSONAL REFLECTION JOURNAL
+       ======================================================================== -->
+  <main class="main-view" id="view-journal">
+    <div class="app-container">
+      <div class="journal-layout">
+        
+        <!-- Left: Reflection Editor Form -->
+        <div class="journal-editor-card">
+          <div class="hero-tag">Daily Observation Log</div>
+          <h2 class="section-title" style="margin-bottom: 1.25rem;">Record Your Insights</h2>
+
+          <div class="form-group">
+            <label class="form-label">Related Week</label>
+            <select class="form-select" id="journal-week-select">
+              <!-- Populated in JS -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Suggested Weekly Prompts (Click to Use)</label>
+            <div class="prompt-picker-pills" id="journal-prompt-pills">
+              <!-- Populated in JS based on selected week -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Entry Title</label>
+            <input type="text" class="form-input" id="journal-input-title" placeholder="e.g. Day 3 Stillness Observations">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Session Focus Rating</label>
+            <div class="star-rating-select" id="journal-star-picker">
+              <button class="star-btn active" data-rating="1">★</button>
+              <button class="star-btn active" data-rating="2">★</button>
+              <button class="star-btn active" data-rating="3">★</button>
+              <button class="star-btn active" data-rating="4">★</button>
+              <button class="star-btn active" data-rating="5">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reflection & Discipline Notes</label>
+            <textarea class="form-textarea" id="journal-input-content" rows="6" placeholder="What physical sensations, mental resistance, or breakthroughs occurred during your practice today?"></textarea>
+          </div>
+
+          <button class="btn-primary" id="btn-journal-save" style="width: 100%; justify-content: center;">
+            <span>Save Reflection Entry</span>
+          </button>
+        </div>
+
+        <!-- Right: Past Entries Timeline -->
+        <div>
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <div>
+              <h3 class="section-title" style="font-size: 1.35rem;">Journal Timeline</h3>
+              <div class="section-subtitle" id="journal-count-label">0 Reflections Recorded</div>
+            </div>
+            <input type="text" class="form-input" id="journal-search-input" placeholder="Search entries..." style="max-width: 180px; padding: 0.35rem 0.65rem; font-size: 0.82rem;">
+          </div>
+
+          <div class="journal-timeline" id="journal-timeline-container">
+            <!-- Populated in JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 6: WISDOM, GLOSSARY & AFFIRMATIONS
+       ======================================================================== -->
+  <main class="main-view" id="view-glossary">
+    <div class="app-container">
+      
+      <!-- Affirmation Studio Hero Card -->
+      <section class="affirmation-hero">
+        <div class="hero-tag">Daily Core Affirmation</div>
+        <div class="affirmation-text" id="affirmation-display-text">
+          "I am whole, perfect, strong, powerful, loving, harmonious and happy."
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn-primary" id="btn-affirmation-chime">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            <span>Focus & Chime Bell</span>
+          </button>
+          <button class="btn-secondary" id="btn-affirmation-next">
+            <span>Next Affirmation</span>
+          </button>
+          <button class="btn-secondary" id="btn-affirmation-copy">
+            <span>Copy Text</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Glossary Concept Grid -->
+      <section>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Master Key Philosophical Concordance</h2>
+            <div class="section-subtitle">Core laws, biological centers, and metaphysical principles explained</div>
+          </div>
+        </div>
+
+        <div class="glossary-grid" id="glossary-cards-container">
+          <!-- Populated in JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       SETTINGS & DATA BACKUP MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="modal-settings">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Settings & Preferences</h3>
+        <button class="icon-btn" id="btn-settings-close" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Visual Theme</label>
+        <select class="form-select" id="settings-theme-select">
+          <option value="parchment">Warm Parchment (Classical Study)</option>
+          <option value="midnight">Midnight Luxury (Slate & Gold)</option>
+          <option value="dark">Classic Dark (Charcoal & Bronze)</option>
+          <option value="light">Minimalist Light (Warm Ivory)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Curriculum Progression Mode</label>
+        <select class="form-select" id="settings-unlock-select">
+          <option value="sequential">Sequential 24-Week Discipline (Locked)</option>
+          <option value="unlocked">Free Open Study (All 24 Weeks Unlocked)</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-top: 1.5rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+        <label class="form-label">Data Ownership & Backup</label>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <button class="btn-secondary" id="btn-export-backup" style="flex: 1; justify-content: center; font-size: 0.82rem;">
+            Export Data (JSON)
+          </button>
+          <label class="btn-secondary" style="flex: 1; justify-content: center; font-size: 0.82rem; cursor: pointer; text-align: center;">
+            Import Backup
+            <input type="file" id="input-import-backup" accept=".json" style="display: none;">
+          </label>
+        </div>
+        <button class="btn-secondary" id="btn-reset-data" style="width: 100%; justify-content: center; color: #b91c1c; font-size: 0.8rem; margin-top: 0.5rem;">
+          Reset All Progress & Journal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       POST-SESSION QUICK REFLECTION MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="modal-post-session">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Discipline Complete! 🎉</h3>
+        <button class="icon-btn" id="btn-post-session-close">✕</button>
+      </div>
+      <p style="color: var(--text-secondary); margin-bottom: 1.25rem; font-size: 0.95rem;" id="post-session-summary">
+        You completed 15 minutes of mental exercise for Week 1.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Quick Note for Your Journal</label>
+        <textarea class="form-textarea" id="post-session-notes" rows="3" placeholder="How was your focus? What did you notice?"></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button class="btn-secondary" id="btn-post-session-skip">Skip Note</button>
+        <button class="btn-primary" id="btn-post-session-save">Save to Journal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Module App Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
