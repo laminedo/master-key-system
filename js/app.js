@@ -499,19 +499,28 @@ class App {
   bindTimerEvents() {
     const toggleBtn = document.getElementById('btn-timer-toggle');
     const resetBtn = document.getElementById('btn-timer-reset');
+    const ambSelect = document.getElementById('ambient-sound-select');
+    const ambSlider = document.getElementById('ambient-volume-slider');
+    const muteBtn = document.getElementById('btn-ambient-mute-toggle');
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         if (this.timer.isRunning && !this.timer.isPaused) {
+          // Pause timer & immediately stop ambient soundscape
           this.timer.pause();
+          this.audio.pauseAmbient();
           document.getElementById('btn-timer-toggle-text').textContent = 'Resume';
         } else {
+          // Start or resume timer
           this.timer.start();
           document.getElementById('btn-timer-toggle-text').textContent = 'Pause';
-          // Start ambient soundscape if chosen
-          const ambType = document.getElementById('ambient-sound-select').value;
-          const ambVol = parseFloat(document.getElementById('ambient-volume-slider').value);
-          this.audio.startAmbient(ambType, ambVol);
+          
+          // Resume/Start ambient soundscape if not set to off or muted
+          const ambType = ambSelect ? ambSelect.value : 'alpha';
+          const ambVol = ambSlider ? parseFloat(ambSlider.value) : 0.3;
+          if (ambType !== 'off' && !this.audio.isMuted) {
+            this.audio.startAmbient(ambType, ambVol);
+          }
         }
       });
     }
@@ -521,6 +530,30 @@ class App {
         this.timer.reset();
         this.audio.stopAmbient();
         document.getElementById('btn-timer-toggle-text').textContent = 'Begin Discipline';
+      });
+    }
+
+    // Direct Mute / Sound Toggle Button
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        const isMuted = this.audio.toggleMute();
+        const muteIcon = document.getElementById('ambient-mute-icon');
+        const muteText = document.getElementById('ambient-mute-text');
+        
+        if (isMuted) {
+          if (muteIcon) muteIcon.textContent = '🔇';
+          if (muteText) muteText.textContent = 'Unmute';
+          muteBtn.style.color = '#c94a29';
+        } else {
+          if (muteIcon) muteIcon.textContent = '🔊';
+          if (muteText) muteText.textContent = 'Mute';
+          muteBtn.style.color = '';
+
+          // Resume sound if timer is actively running
+          if (this.timer.isRunning && !this.timer.isPaused && ambSelect && ambSelect.value !== 'off') {
+            this.audio.startAmbient(ambSelect.value, parseFloat(ambSlider.value));
+          }
+        }
       });
     }
 
@@ -534,13 +567,12 @@ class App {
       });
     });
 
-    // Ambient audio selector
-    const ambSelect = document.getElementById('ambient-sound-select');
-    const ambSlider = document.getElementById('ambient-volume-slider');
-
+    // Ambient sound selector
     if (ambSelect) {
       ambSelect.addEventListener('change', (e) => {
-        if (this.timer.isRunning && !this.timer.isPaused) {
+        if (e.target.value === 'off') {
+          this.audio.stopAmbient();
+        } else if (this.timer.isRunning && !this.timer.isPaused && !this.audio.isMuted) {
           this.audio.startAmbient(e.target.value, parseFloat(ambSlider.value));
         }
       });
@@ -548,7 +580,7 @@ class App {
 
     if (ambSlider) {
       ambSlider.addEventListener('input', (e) => {
-        if (this.timer.isRunning && !this.timer.isPaused) {
+        if (this.timer.isRunning && !this.timer.isPaused && !this.audio.isMuted && ambSelect && ambSelect.value !== 'off') {
           this.audio.startAmbient(ambSelect.value, parseFloat(e.target.value));
         }
       });

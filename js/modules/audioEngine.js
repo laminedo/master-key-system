@@ -116,17 +116,18 @@ export class AudioEngine {
 
     this.stopAmbient();
     if (type === 'off' || this.isMuted) {
-      this.currentAmbientType = 'off';
+      this.currentAmbientType = type;
       return;
     }
 
     const ctx = this.audioCtx;
     const now = ctx.currentTime;
     this.currentAmbientType = type;
+    this.ambientVolume = volume;
 
     this.ambientGain = ctx.createGain();
-    this.ambientGain.gain.setValueAtTime(0.01, now);
-    this.ambientGain.gain.linearRampToValueAtTime(Math.min(0.8, volume), now + 1.5);
+    this.ambientGain.gain.setValueAtTime(0.001, now);
+    this.ambientGain.gain.linearRampToValueAtTime(Math.min(0.8, volume), now + 0.3);
     this.ambientGain.connect(this.masterGain);
 
     if (type === 'alpha' || type === 'theta') {
@@ -204,25 +205,44 @@ export class AudioEngine {
     }
   }
 
+  pauseAmbient() {
+    this.stopAmbientNodes();
+  }
+
   stopAmbient() {
+    this.stopAmbientNodes();
+    this.currentAmbientType = 'off';
+  }
+
+  stopAmbientNodes() {
     if (this.ambientGain && this.audioCtx) {
       const now = this.audioCtx.currentTime;
-      this.ambientGain.gain.setValueAtTime(this.ambientGain.gain.value, now);
-      this.ambientGain.gain.linearRampToValueAtTime(0.001, now + 0.5);
+      try {
+        this.ambientGain.gain.setValueAtTime(this.ambientGain.gain.value, now);
+        this.ambientGain.gain.linearRampToValueAtTime(0.0001, now + 0.15);
+      } catch (e) {}
+      
       if (this.ambientSource) {
         try {
-          this.ambientSource.stop(now + 0.6);
+          this.ambientSource.stop(now + 0.2);
         } catch (e) {}
         this.ambientSource = null;
       }
+      this.ambientGain = null;
     }
-    this.currentAmbientType = 'off';
   }
 
   toggleMute() {
     this.isMuted = !this.isMuted;
     if (this.isMuted) {
-      this.stopAmbient();
+      this.stopAmbientNodes();
+      if (this.masterGain && this.audioCtx) {
+        this.masterGain.gain.setValueAtTime(0, this.audioCtx.currentTime);
+      }
+    } else {
+      if (this.masterGain && this.audioCtx) {
+        this.masterGain.gain.setValueAtTime(0.7, this.audioCtx.currentTime);
+      }
     }
     return this.isMuted;
   }
